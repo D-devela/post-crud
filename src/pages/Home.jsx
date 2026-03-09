@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
 import { Link } from "react-router-dom";
 
+
 const Home = () => {
 
   const [posts, setPosts] = useState([]);
@@ -39,15 +40,15 @@ const Home = () => {
   }, []);
 
 return (
-  <div className="min-h-screen bg-[#fafafa] py-16">
+ <div className="min-h-screen bg-[#fafafa] py-10 sm:py-12">
 
-    <div className="max-w-3xl mx-auto px-6">
+  <div className="max-w-3xl mx-auto px-4 sm:px-6">
 
       {/* Write Button */}
       <div className="flex justify-end mb-12">
         <Link to="/write">
           <button className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-full font-medium transition">
-            Write a story
+            start your story today...
           </button>
         </Link>
       </div>
@@ -60,12 +61,14 @@ return (
         >
 
           {/* Title */}
-          <h1 className="text-3xl font-bold text-[#242424] group-hover:underline cursor-pointer">
-            {post.title}
-          </h1>
+         <Link to={`/post/${post.id}`}>
+  <h2 className="text-2xl sm:text-3xl font-bold text-[#242424] hover:underline">
+    {post.title}
+  </h2>
+</Link>
 
           {/* Content Preview */}
-          <p className="text-gray-600 mt-3 leading-relaxed line-clamp-2">
+        <p className="text-gray-600 mt-3 leading-relaxed line-clamp-3 text-sm sm:text-base">
             {post.content}
           </p>
 
